@@ -1,0 +1,89 @@
+Nguyên tắc phân rã
+
+Phân rã theo Business Capability nghĩa là:
+
+Mỗi module đại diện cho một chức năng nghiệp vụ cốt lõi
+Mỗi module có:
+Logic riêng
+Database riêng (nếu dùng Microservices)
+Không phụ thuộc chặt chẽ vào module khác
+Danh sách các module chính
+
+Dưới đây là các service tiêu biểu trong hệ thống Shopee:
+
+1. User Service (Quản lý người dùng)
+
+Chịu trách nhiệm:
+
+Đăng ký / đăng nhập
+Quản lý hồ sơ người dùng
+Phân quyền (user, seller, admin)
+2. Product Service (Quản lý sản phẩm)
+
+Chịu trách nhiệm:
+
+Tạo và cập nhật sản phẩm
+Quản lý danh mục (category)
+Thuộc tính sản phẩm (size, màu, giá...)
+3. Order Service (Quản lý đơn hàng)
+
+Chịu trách nhiệm:
+
+Tạo đơn hàng
+Cập nhật trạng thái đơn (pending, shipping, completed)
+Lịch sử đơn hàng
+4. Payment Service (Thanh toán)
+
+Chịu trách nhiệm:
+
+Xử lý thanh toán
+Kết nối cổng thanh toán (VNPay, Momo…)
+Quản lý trạng thái thanh toán
+5. Shipping Service (Vận chuyển)
+
+Chịu trách nhiệm:
+
+Tính phí vận chuyển
+Theo dõi trạng thái giao hàng
+Kết nối đơn vị vận chuyển
+6. Inventory Service (Quản lý kho)
+
+Chịu trách nhiệm:
+
+Theo dõi số lượng tồn kho
+Cập nhật khi có đơn hàng
+Tránh bán vượt số lượng
+7. Review Service (Đánh giá sản phẩm)
+
+Chịu trách nhiệm:
+
+Người dùng đánh giá sản phẩm
+Lưu rating và comment
+Hiển thị feedback
+8. Notification Service (Thông báo)
+
+Chịu trách nhiệm:
+
+Gửi email, SMS, push notification
+Thông báo trạng thái đơn hàng
+Thông báo khuyến mãi
+9. Promotion Service (Khuyến mãi)
+
+Chịu trách nhiệm:
+
+Quản lý mã giảm giá (voucher)
+Flash sale
+Campaign marketing
+Kiểm tra tính không chồng chéo
+
+Mỗi module có ranh giới rõ ràng:
+
+Order Service không xử lý thanh toán → Payment Service xử lý
+Product Service không quản lý tồn kho → Inventory Service xử lý
+Shipping Service không xử lý đơn hàng → chỉ xử lý giao vận
+
+Điều này giúp:
+
+Tránh duplicate logic
+Dễ scale từng phần
+Dễ thay đổi độc lập
